@@ -506,7 +506,7 @@
   <title>Cyrus Ssekiranda — Security Consultant</title>
   <style>
     :root {
-      color-scheme: red;
+      color-scheme: rgb(16, 16, 16);
       --bg: #0c0c0c;
       --surface: #11161a;
       --surface-raised: #151c20;
@@ -518,6 +518,16 @@
       --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
       --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
+    :root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f8f5;
+  --surface: #ffffff;
+  --surface-raised: #eef2ec;
+  --text: #18211b;
+  --muted: #526159;
+  --line: #d8e0d9;
+  --accent: #426d0b;
+}
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
@@ -792,23 +802,48 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
+  .writeups-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.writeup-card {
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.writeup-card h3 { margin: 1rem 0 .6rem; font-size: 1.15rem; }
+.writeup-card > p { margin: 0; color: var(--muted); font-size: .88rem; }
+.writeup-details { display: grid; gap: 1rem; margin-top: 1.4rem; }
+.writeup-details div { padding-top: .8rem; border-top: 1px solid var(--line); }
+.writeup-details strong { color: var(--accent); font: .72rem var(--mono); text-transform: uppercase; }
+.writeup-details p { margin: .35rem 0 0; color: #bdc7c1; font-size: .84rem; }
+
+@media (max-width: 560px) {
+  .writeups-grid { grid-template-columns: 1fr; }
+}  
   </style>
 </head>
 <body>
   <header class="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Alex Morgan, home">
-        <span class="brand-mark" aria-hidden="true">CS</span>
-        <span>Cyrus Ssekiranda</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <div class="nav-links" id="nav-links">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#work">Selected work</a>
-        <a href="#contact" class="nav-contact">Contact me↗</a>
-      </div>
-    </nav>
+   <nav class="nav container" aria-label="Main navigation">
+  <a class="brand" href="#home" aria-label="Cyrus Ssekiranda, home">
+    <span class="brand-mark" aria-hidden="true">CS</span>
+    <span>Cyrus Ssekiranda</span>
+  </a>
+
+  <button class="menu-toggle" type="button"
+          aria-expanded="false" aria-controls="nav-links">Menu</button>
+
+  <div class="nav-links" id="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#work">Selected work</a>
+    <a href="#writeups">Write-ups</a>
+    <a href="#contact" class="nav-contact">Contact me ↗</a>
+  </div>
+
+  <button class="theme-toggle" type="button" aria-label="Switch to light mode">
+    <span class="theme-icon" aria-hidden="true">☀</span>
+  </button>
+</nav>
   </header>
 
   <main>
@@ -819,7 +854,7 @@
           <span>AVAILABLE FOR AUTHORIZED ENGAGEMENTS</span>
         </div>
         <p class="eyebrow">Independent security consultant</p>
-        <h1>Find the weakness.<br><span class="highlight">Strengthen the whole.</span></h1>
+        <h1>Test Your Web Services Now<br><span class="highlight">Strengthen the whole.</span></h1>
         <p class="hero-copy">I help product teams and individuals uncover security risks before they become incidents with thoughtful testing, clear reporting, and practical guidance that engineers can act on.</p>
         <div class="actions">
           <a class="button" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
@@ -932,7 +967,56 @@
         <p class="project-disclaimer">Examples are illustrative and do not disclose client information or provide instructions for unauthorized access.</p>
       </div>
     </section>
+ <section id="writeups">
+  <div class="container">
+    <div class="section-heading">
+      <div><p class="eyebrow">04 / Project write-ups</p><h2>How the work came together.</h2></div>
+      <p class="section-intro">Sanitized case studies covering the focus, process, and practical outcome of selected engagements.</p>
+    </div>
 
+    <div class="writeups-grid">
+      <article class="writeup-card">
+        <span class="project-type">Application assessment</span>
+        <h3>Clarifying access boundaries in a multi-role application</h3>
+        <p>A review of how application permissions behaved across different user roles, with attention to authorization edge cases.</p>
+        <div class="writeup-details">
+          <div>
+            <strong>Focus</strong>
+            <p>Review role-based access and document cases where permissions needed clearer boundaries.</p>
+          </div>
+          <div>
+            <strong>Approach</strong>
+            <p>Assess the agreed application scope, validate findings carefully, and work with engineers on priorities.</p>
+          </div>
+          <div>
+            <strong>Outcome</strong>
+            <p>Delivered prioritized fixes and regression checks to help the team strengthen access controls.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="writeup-card">
+        <span class="project-type">Cloud security review</span>
+        <h3>Reducing cloud configuration risk</h3>
+        <p>A focused review of cloud identity and configuration practices alongside a small engineering team.</p>
+        <div class="writeup-details">
+          <div>
+            <strong>Focus</strong>
+            <p>Assess identity and configuration practices within the agreed cloud environment.</p>
+          </div>
+          <div>
+            <strong>Approach</strong>
+            <p>Review the relevant setup with the team and organize improvements by priority.</p>
+          </div>
+          <div>
+            <strong>Outcome</strong>
+            <p>Provided a sequenced improvement roadmap the team could use to plan next steps.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
     <section id="approach">
       <div class="container">
         <div class="section-heading">
@@ -975,24 +1059,51 @@
     </div>
   </footer>
   <script>
-    const menuButton = document.querySelector(".menu-toggle");
-    const navLinks = document.querySelector("#nav-links");
+  const menuButton = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector("#nav-links");
+  const themeButton = document.querySelector(".theme-toggle");
+  const themeIcon = themeButton.querySelector(".theme-icon");
 
-    menuButton.addEventListener("click", () => {
-      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!isOpen));
-      navLinks.classList.toggle("is-open", !isOpen);
-    });
+  menuButton.addEventListener("click", () => {
+    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.setAttribute("aria-expanded", String(!isOpen));
+    navLinks.classList.toggle("is-open", !isOpen);
+  });
 
-    navLinks.addEventListener("click", (event) => {
-      if (event.target instanceof HTMLAnchorElement) {
-        menuButton.setAttribute("aria-expanded", "false");
-        navLinks.classList.remove("is-open");
-      }
-    });
+  navLinks.addEventListener("click", (event) => {
+    if (event.target instanceof HTMLAnchorElement) {
+      menuButton.setAttribute("aria-expanded", "false");
+      navLinks.classList.remove("is-open");
+    }
+  });
 
-    document.querySelector("#year").textContent = String(new Date().getFullYear());
-  </script>
-</body>
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+    themeButton.setAttribute(
+      "aria-label",
+      `Switch to ${theme === "dark" ? "light" : "dark"} mode`
+    );
+    localStorage.setItem("theme", theme);
+  }
+
+  const savedTheme = localStorage.getItem("theme");
+  const initialTheme =
+    savedTheme === "light" || savedTheme === "dark"
+      ? savedTheme
+      : window.matchMedia("(prefers-color-scheme: light)").matches
+        ? "light"
+        : "dark";
+
+  setTheme(initialTheme);
+
+  themeButton.addEventListener("click", () => {
+    const nextTheme =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+  });
+
+  document.querySelector("#year").textContent = String(new Date().getFullYear());
+</script>
+</body> 
 </html>
-
